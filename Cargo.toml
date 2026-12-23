@@ -1,0 +1,29 @@
+[package]
+name = "alihei-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Facturacion electronica SUNAT (Peru) en Rust: UBL 2.1, firma XML-DSig y envio SOAP. Prototipo."
+license = "MIT"
+
+[dependencies]
+roxmltree = "0.20"
+rsa = "0.9"
+sha1 = { version = "0.10", features = ["oid"] }
+base64 = "0.22"
+pkcs8 = { version = "0.10", features = ["pem"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+sha2 = { version = "0.10", features = ["oid"] }
+serde_json = "1"
+rust_decimal = "1"
+p12-keystore = "0.4"
+# Solo para extraer la llave publica RSA de un certificado X.509 (el que
+# trae el propio CDR en ds:X509Certificate) al verificar una firma ajena
+# -- `rsa`/`pkcs8` ya en este Cargo.toml no parsean el certificado en si,
+# solo claves sueltas. Version igual a la que ya resuelve el arbol de
+# dependencias de `apis-admin-rs` (que depende de este crate por path),
+# para no duplicar version.
+x509-parser = "0.18"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
